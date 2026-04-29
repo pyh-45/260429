@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+                background: #ffe8c5;
+                margin: 0;
+                /* 화면 전체 높이를 사용하고 내부 요소를 중앙 정렬 */
+                height: 100vh;
+                display: flex;
+                justify-content: center; /* 가로 중앙 */
+                align-items: center;     /* 세로 중앙 */
+                overflow: hidden;        /* 애니메이션 시 스크롤바 방지 */
+                position: relative;
+
+        }
+        .random-heart {position:absolute;}
+        .random-heart img {width: 100%;height:100%;object-fit: contain;}
+
+        .random-heart.one {top:480px;left:550px;width:80px;height:80px;animation: rh1 1s ease-out infinite;}
+        .random-heart.two {top:80px;right:540px;width:60px;height:60px;animation: rh2 1s ease-out infinite;}
+        .random-heart.three {top:150px;right:860px;width:30px;height:30px;animation: rh3 1s ease-out infinite;}
+        .random-heart.four {top:250px;right:420px;width:90px;height:90px;animation: rh4 1s ease-out infinite;}
+        .random-heart.five {top:340px;left:700px;width:50px;height:50px;animation: rh5 1s ease-out infinite;}
+
+        @keyframes rh1 {
+            0% { transform: scale(1); opacity: 0.2;}
+            50% { transform: scale(2);opacity: 1;}
+            100% { transform: scale(1); opacity: 0.2;}    
+        }
+
+        @keyframes rh2 {
+            0% { transform: scale(2); opacity: 1;}
+            50% { transform: scale(1);opacity: 0.2;}
+            100% { transform: scale(2); opacity: 1;}    
+        }
+
+        @keyframes rh3 {
+            0% { transform: scale(1); opacity: 0.2;}
+            50% { transform: scale(2);opacity: 1;}
+            100% { transform: scale(1); opacity: 0.2;}    
+        }
+
+        @keyframes rh4 {
+            0% { transform: scale(1.5); opacity: 0.5;}
+            25% { transform: scale(2); opacity: 1;}
+            50% { transform: scale(1.5);opacity:0.5;}
+            75% { transform: scale(1); opacity: 0.2;}
+            100% { transform: scale(1.5); opacity: 0.5;}    
+        }
+
+        @keyframes rh5 {
+            0% { transform: scale(2); opacity: 1;}
+            50% { transform: scale(1);opacity: 0.2;}
+            100% { transform: scale(2); opacity: 1;}    
+        }
+
+        .total-wrapper {
+             transform-origin: bottom center; 
+             width: fit-content; /* 내용물만큼만 크기 차지 */
+             margin: 0 auto;     /* 화면 중앙 정렬 */
+             transform-origin: bottom center; /* 아래쪽 중앙을 축으로 설정 */
+             animation: total-tilt 8s ease-in-out forwards; /* 손/하트와 시간 맞춤 */
+        }
+
+        .face-wrapper {
+            width:200px;
+            height:200px;
+            margin:50px auto 0;
+            position: relative;
+        }
+        .face-wrapper .ear {
+            width:50px;
+            height:50px;
+            border:3px solid #111;
+            border-radius:50%;
+            background-color: rgb(213, 121, 0);
+            position: absolute;
+
+        }
+        .face-wrapper .ear.left {top:-10px;left:10px;}
+        .face-wrapper .ear.right {top:-10px;right:10px;}         
+
+        .face-wrapper .face {
+            width:200px;
+            height:200px;
+            border:3px solid #111;
+            border-radius:50%;
+            background-color: rgb(213, 121, 0);
+            position: relative;
+        }
+
+        .face-wrapper .eyebrow {
+            width:50px;
+            height:5px;
+            background-color: rgb(0, 0, 0);
+            position: absolute;
+            border:none;
+            outline: none;
+        } 
+
+        .face-wrapper .eyebrow.left {top:65px;left:30px;} 
+        .face-wrapper .eyebrow.right {top:65px;right:30px;} 
+
+
+        .face-wrapper .eye {
+            width:10px;
+            height:10px;
+            border-radius:50%;
+            background-color: rgb(0, 0, 0);
+            position: absolute;
+        } 
+
+        .face-wrapper .eye.left {top:90px;left:50px;} 
+        .face-wrapper .eye.right {top:90px;right:50px;} 
+
+        .face-wrapper .muzzle {
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            background-color: rgb(255, 255, 255);
+            position: absolute;
+        }
+        .face-wrapper .muzzle.left {top:106px;left:73px;} 
+        .face-wrapper .muzzle.right {top:106px;right:73px;} 
+        .face-wrapper .nose {
+            width:16px;
+            height:16px;
+            border-radius:50%;
+            background-color: rgb(0, 0, 0);
+            position: absolute;
+            left:50%;
+            top:100px;
+            transform:translateX(-50%);
+        }
+        .body-wrapper {
+            width:200px;
+            height:150px;
+            margin:0px auto;
+            position: relative;
+        }
+        .body-wrapper .body-center {
+            width:160px;
+            height:150px;
+            margin:0 auto;
+            border:3px solid #111;
+            border-radius:50px;
+            background-color: rgb(213, 121, 0);
+            position:relative;
+        }
+         .body-wrapper .body-center .body-center-white {
+            position:absolute;
+            left:50%;
+            top:50%;
+            width:80px;
+            height:100px;
+            border-radius: 40px;
+            background-color: #fff;
+            transform: translate(-50%, -50%);
+        }
+        .body-wrapper .heart {
+            position: absolute;
+        }
+
+        .body-wrapper .heart img{width:90px;}
+        .body-wrapper .heart.left {top:-30px;left:10px;animation: leftheart 6s ease-out forwards;}
+        .body-wrapper .heart.right {top:-30px;right:10px;animation: rightheart 6s ease-out forwards;}
+        
+       
+        .body-wrapper .hand {
+            width:50px;
+            height:100px;
+            border:3px solid #111;
+            border-radius:50px;
+            background-color: rgb(213, 121, 0);
+            position: absolute;
+            transform-origin: bottom;
+        }
+        .body-wrapper .hand.left {top:0px;left:30px;animation: lefthand 6s ease-out forwards ;}
+        .body-wrapper .hand.right {top:0px;right:30px;animation: righthand 6s ease-out forwards;}
+    
+            @keyframes lefthand {
+            0% {
+                height: 100px;
+                top: 0px; /* 원래 위치 */
+                transform: translateX(0);
+            }
+           10% {
+                height: 200px; /* 높이는 2배로 */
+                top: -100px;  /* 늘어난 만큼 위로 이동시켜 바닥 고정 효과 */
+                transform: translateX(0);
+            }
+           20% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(0);
+            }
+           30% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(0);
+            }
+           40% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(25px) rotate(0deg);
+                
+            }
+           50% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(25px) rotate(15deg);
+            }
+            
+           100% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(25px) rotate(15deg);
+            }            
+        }
+
+
+            @keyframes righthand {
+            10% {
+                height: 100px;
+                top: 0px; /* 원래 위치 */
+                transform: translateX(0);
+            }
+            20% {
+                height: 200px; /* 높이는 2배로 */
+                top: -100px;  /* 늘어난 만큼 위로 이동시켜 바닥 고정 효과 */
+                transform: translateX(0);
+            }
+            30% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(0);
+            }
+            40% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(-10px) rotate(0deg);
+            }
+            50% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(-10px) rotate(15deg);
+            }
+
+            100% {
+                height: 150px;
+                top: -50px;
+                transform: translateX(-10px) rotate(15deg);
+            }     
+        }
+
+            @keyframes leftheart {
+            0% {
+                transform:translateY(0);
+            }
+            10% {
+                transform:translateY(-120px) scale(1.2);
+            }
+            20% {
+                transform:translateY(-120px) scale(1.0); 
+            }
+            94% {
+                transform:translateY(-120px) scale(1.0); 
+            } 
+            96% {
+                transform:translateY(-120px) scale(1.2); 
+            }    
+            98% {
+                transform:translateY(-120px) scale(1.0); 
+            }                                
+            99% {
+                transform:translateY(-120px) scale(1.2); 
+            }                                           
+            100% {
+                transform:translateY(-120px) scale(1.0); 
+            }            
+        }
+
+            @keyframes rightheart {
+            10% {
+                transform:translateY(0);
+            }
+            20% {
+                transform:translateY(-120px) scale(1.2);
+            }
+            30% {
+                transform:translateY(-120px) scale(1.0); 
+            }
+            94% {
+                transform:translateY(-120px) scale(1.0); 
+            } 
+            96% {
+                transform:translateY(-120px) scale(1.2); 
+            }    
+            98% {
+                transform:translateY(-120px) scale(1.0); 
+            }  
+            99% {
+                transform:translateY(-120px) scale(1.2); 
+            }                                           
+            100% {
+                transform:translateY(-120px) scale(1.0); 
+            }                     
+        }        
+        @keyframes total-tilt {
+            0%, 40% {
+                transform: rotate(0deg);
+            }
+            60% {
+                transform: rotate(10deg); /* 전체적으로 10도 기울어짐 */
+            }
+            80% {
+                transform: rotate(0deg); 
+            }
+            94% {
+                transform: rotate(-10deg); /* 전체적으로 -10도 기울어짐 */
+            }                      
+            100% {
+                transform: rotate(-10deg); /* 전체적으로 -10도 기울어짐 */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="random-heart one"><img src="images/heart.png" alt="heart"></div>
+    <div class="random-heart two"><img src="images/heart.png" alt="heart"></div>
+    <div class="random-heart three"><img src="images/heart.png" alt="heart"></div>
+    <div class="random-heart four"><img src="images/heart.png" alt="heart"></div>
+    <div class="random-heart five"><img src="images/heart.png" alt="heart"></div> 
+    <div class="total-wrapper">
+        <div class="face-wrapper">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="face">
+            </div>
+            <hr class="eyebrow left"></hr>
+            <hr class="eyebrow right"></hr> 
+            <div class="eye left"></div>
+            <div class="eye right"></div> 
+            <div class="muzzle left"></div>
+            <div class="muzzle right"></div> 
+            <div class="nose"></div>
+        </div>
+        
+        <div class="body-wrapper">
+            <div class="body-center">
+                <div class="body-center-white"></div>
+            </div>
+            <div class="heart left"><img src="images/heart2.png" alt="heart"></div>
+            <div class="heart right"><img src="images/heart2.png" alt="heart"></div>
+            <div class="hand left"></div>
+            <div class="hand right"></div>
+        </div>
+    </div>  
+ 
+</body>
+</html>
